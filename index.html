@@ -186,12 +186,28 @@
     <p class="sub fade-in">Dropping Soon</p>
 
     <div class="product-grid">
-      <div class="product-card fade-in" style="background-image:url('images/neon-444.png')">
+      <div class="product-card fade-in product-card--gallery" style="background-image:url('images/N62_9683.jpg')" data-gallery="boxtee" role="button" tabindex="0" aria-label="View Box Tee gallery">
         <div class="product-overlay">
-          <p class="product-label">TEE</p>
-          <p class="product-status">COMING SOON</p>
-          <a href="https://444-runner.myshopify.com" target="_blank" rel="noopener" class="btn btn-small">NOTIFY ME</a>
+          <p class="product-label">BOX TEE</p>
+          <p class="product-status">VIEW PHOTOS</p>
+          <span class="btn btn-small">EXPLORE</span>
         </div>
+      </div>
+
+      <!-- Box Tee Gallery Modal -->
+      <div class="gallery-modal" id="gallery-boxtee" role="dialog" aria-modal="true" aria-label="Box Tee gallery">
+        <button class="gallery-close" id="gallery-close" aria-label="Close gallery">&times;</button>
+        <button class="gallery-prev" id="gallery-prev" aria-label="Previous photo">&#8592;</button>
+        <button class="gallery-next" id="gallery-next" aria-label="Next photo">&#8594;</button>
+        <div class="gallery-stage">
+          <img class="gallery-img active" src="images/N62_9683.jpg" alt="Box Tee">
+          <img class="gallery-img" src="images/N62_9406.jpg" alt="Box Tee">
+          <img class="gallery-img" src="images/N62_9416.jpg" alt="Box Tee">
+          <img class="gallery-img" src="images/N62_9418.jpg" alt="Box Tee">
+          <img class="gallery-img" src="images/N62_9470-1.jpg" alt="Box Tee">
+        </div>
+        <div class="gallery-dots" id="gallery-dots"></div>
+        <div class="gallery-label">BOX TEE &nbsp;·&nbsp; <span id="gallery-counter">1 / 5</span></div>
       </div>
       <div class="product-card fade-in" style="background-image:url('images/neon-444.png')">
         <div class="product-overlay">
@@ -300,5 +316,60 @@
 </footer>
 
 <script src="script.js"></script>
+<script>
+// ===== Box Tee Gallery =====
+(function() {
+  const card = document.querySelector('.product-card--gallery');
+  const modal = document.getElementById('gallery-boxtee');
+  const imgs = modal.querySelectorAll('.gallery-img');
+  const dotsContainer = document.getElementById('gallery-dots');
+  const counter = document.getElementById('gallery-counter');
+  let current = 0;
+
+  // Build dots
+  imgs.forEach((_, i) => {
+    const d = document.createElement('button');
+    d.className = 'gallery-dot' + (i === 0 ? ' active' : '');
+    d.setAttribute('aria-label', 'Photo ' + (i + 1));
+    d.addEventListener('click', () => goTo(i));
+    dotsContainer.appendChild(d);
+  });
+
+  function goTo(n) {
+    imgs[current].classList.remove('active');
+    dotsContainer.children[current].classList.remove('active');
+    current = (n + imgs.length) % imgs.length;
+    imgs[current].classList.add('active');
+    dotsContainer.children[current].classList.add('active');
+    counter.textContent = (current + 1) + ' / ' + imgs.length;
+  }
+
+  function open() { modal.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function close() { modal.classList.remove('open'); document.body.style.overflow = ''; }
+
+  card.addEventListener('click', open);
+  card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') open(); });
+  document.getElementById('gallery-close').addEventListener('click', close);
+  document.getElementById('gallery-prev').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('gallery-next').addEventListener('click', () => goTo(current + 1));
+  modal.addEventListener('click', e => { if (e.target === modal) close(); });
+  document.addEventListener('keydown', e => {
+    if (!modal.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') goTo(current - 1);
+    if (e.key === 'ArrowRight') goTo(current + 1);
+  });
+
+  // Touch swipe
+  let touchX = null;
+  modal.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+  modal.addEventListener('touchend', e => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 40) goTo(current + (dx < 0 ? 1 : -1));
+    touchX = null;
+  });
+})();
+</script>
 </body>
 </html>

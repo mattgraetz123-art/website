@@ -1144,3 +1144,89 @@ a { color: inherit; text-decoration: none; }
   .map-pair { grid-template-columns: 1fr; }
   .theme-toggle { display: none; }
 }
+
+/* ===== Product Gallery Modal ===== */
+.product-card--gallery { cursor: pointer; }
+.product-card--gallery:hover .product-overlay { opacity: 1; }
+
+.gallery-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0,0,0,0.96);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.gallery-modal.open { display: flex; }
+
+.gallery-stage {
+  position: relative;
+  width: min(90vw, 700px);
+  aspect-ratio: 2/3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.gallery-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.gallery-img.active { opacity: 1; }
+
+.gallery-close {
+  position: fixed;
+  top: 20px; right: 24px;
+  background: none; border: none;
+  color: #fff; font-size: 2rem;
+  cursor: pointer; opacity: 0.7;
+  line-height: 1;
+  z-index: 10;
+}
+.gallery-close:hover { opacity: 1; }
+
+.gallery-prev,
+.gallery-next {
+  position: fixed;
+  top: 50%; transform: translateY(-50%);
+  background: none; border: 1px solid rgba(255,255,255,0.2);
+  color: #fff; font-size: 1.2rem;
+  cursor: pointer; padding: 12px 16px;
+  opacity: 0.6; transition: opacity 0.2s;
+}
+.gallery-prev:hover, .gallery-next:hover { opacity: 1; }
+.gallery-prev { left: 20px; }
+.gallery-next { right: 20px; }
+
+.gallery-dots {
+  display: flex; gap: 8px;
+  margin-top: 20px;
+}
+.gallery-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  border: none; cursor: pointer; padding: 0;
+  transition: background 0.2s;
+}
+.gallery-dot.active { background: #fff; }
+
+.gallery-label {
+  margin-top: 14px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+}
+
+@media (max-width: 640px) {
+  .gallery-prev { left: 8px; }
+  .gallery-next { right: 8px; }
+}
