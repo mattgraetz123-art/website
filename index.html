@@ -234,12 +234,28 @@
           <a href="https://444-runner.myshopify.com" target="_blank" rel="noopener" class="btn btn-small">NOTIFY ME</a>
         </div>
       </div>
-      <div class="product-card fade-in" style="background-image:url('images/neon-444.png')">
+      <div class="product-card fade-in product-card--gallery" style="background-image:url('images/cap-preview.jpg')" data-gallery="cap" role="button" tabindex="0" aria-label="View Cap gallery">
         <div class="product-overlay">
           <p class="product-label">CAP</p>
-          <p class="product-status">COMING SOON</p>
-          <a href="https://444-runner.myshopify.com" target="_blank" rel="noopener" class="btn btn-small">NOTIFY ME</a>
+          <p class="product-status">VIEW PHOTOS</p>
+          <span class="btn btn-small">EXPLORE</span>
         </div>
+      </div>
+
+      <!-- Cap Gallery Modal -->
+      <div class="gallery-modal" id="gallery-cap" role="dialog" aria-modal="true" aria-label="Cap gallery">
+        <button class="gallery-close gallery-close-cap" aria-label="Close gallery">&times;</button>
+        <button class="gallery-prev gallery-prev-cap" aria-label="Previous photo">&#8592;</button>
+        <button class="gallery-next gallery-next-cap" aria-label="Next photo">&#8594;</button>
+        <div class="gallery-stage">
+          <img class="gallery-img active" src="images/cap-preview.jpg" alt="Cap">
+          <img class="gallery-img" src="images/cap-02.jpg" alt="Cap">
+          <img class="gallery-img" src="images/cap-gallery-01.jpg" alt="Cap">
+          <img class="gallery-img" src="images/cap-gallery-02.jpg" alt="Cap">
+          <img class="gallery-img" src="images/cap-gallery-03.jpg" alt="Cap">
+        </div>
+        <div class="gallery-dots" id="gallery-dots-cap"></div>
+        <div class="gallery-label">CAP &nbsp;·&nbsp; <span id="gallery-counter-cap">1 / 5</span></div>
       </div>
       <div class="product-card fade-in" style="background-image:url('images/neon-444.png')">
         <div class="product-overlay">
@@ -321,16 +337,16 @@
 
 <script src="script.js"></script>
 <script>
-// ===== Box Tee Gallery =====
-(function() {
-  const card = document.querySelector('.product-card--gallery');
-  const modal = document.getElementById('gallery-boxtee');
+// ===== Generic Gallery init =====
+function initGallery(cardSel, modalId, closeSel, prevSel, nextSel, dotsId, counterId) {
+  const card = document.querySelector(cardSel);
+  const modal = document.getElementById(modalId);
+  if (!card || !modal) return;
   const imgs = modal.querySelectorAll('.gallery-img');
-  const dotsContainer = document.getElementById('gallery-dots');
-  const counter = document.getElementById('gallery-counter');
+  const dotsContainer = document.getElementById(dotsId);
+  const counter = document.getElementById(counterId);
   let current = 0;
 
-  // Build dots
   imgs.forEach((_, i) => {
     const d = document.createElement('button');
     d.className = 'gallery-dot' + (i === 0 ? ' active' : '');
@@ -353,9 +369,9 @@
 
   card.addEventListener('click', open);
   card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') open(); });
-  document.getElementById('gallery-close').addEventListener('click', close);
-  document.getElementById('gallery-prev').addEventListener('click', () => goTo(current - 1));
-  document.getElementById('gallery-next').addEventListener('click', () => goTo(current + 1));
+  modal.querySelector(closeSel).addEventListener('click', close);
+  modal.querySelector(prevSel).addEventListener('click', () => goTo(current - 1));
+  modal.querySelector(nextSel).addEventListener('click', () => goTo(current + 1));
   modal.addEventListener('click', e => { if (e.target === modal) close(); });
   document.addEventListener('keydown', e => {
     if (!modal.classList.contains('open')) return;
@@ -363,8 +379,6 @@
     if (e.key === 'ArrowLeft') goTo(current - 1);
     if (e.key === 'ArrowRight') goTo(current + 1);
   });
-
-  // Touch swipe
   let touchX = null;
   modal.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
   modal.addEventListener('touchend', e => {
@@ -373,7 +387,11 @@
     if (Math.abs(dx) > 40) goTo(current + (dx < 0 ? 1 : -1));
     touchX = null;
   });
-})();
+}
+
+// ===== Init galleries =====
+initGallery('[data-gallery="boxtee"]', 'gallery-boxtee', '.gallery-close', '.gallery-prev', '.gallery-next', 'gallery-dots', 'gallery-counter');
+initGallery('[data-gallery="cap"]', 'gallery-cap', '.gallery-close-cap', '.gallery-prev-cap', '.gallery-next-cap', 'gallery-dots-cap', 'gallery-counter-cap');
 </script>
 </body>
 </html>
